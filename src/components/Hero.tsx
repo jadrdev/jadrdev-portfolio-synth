@@ -1,9 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowDown, MapPin, Smartphone, Layers, Rocket, Wrench, Store } from "lucide-react";
+import { ArrowDown, MapPin, Smartphone, Layers, Rocket } from "lucide-react";
 import { Button } from "./ui/button";
-import ContactCTA from "./ContactCTA";
-import { CONTACT_INTENTS, type ContactIntent } from "@/lib/contact";
-import heroImage from "@/assets/hero-image.webp";
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -14,27 +11,13 @@ const Hero = () => {
     { icon: Rocket, text: "De la idea a la publicación en las tiendas" },
   ];
 
-  const intents: { intent: ContactIntent; icon: typeof Smartphone }[] = [
-    { intent: "app-nueva", icon: Smartphone },
-    { intent: "mejorar-app", icon: Wrench },
-    { intent: "digitalizar-comercio", icon: Store },
-  ];
-
-  const apps = ["Jable", "iHerro", "Talega", "PROSA", "Krondoc", "Tejineando"];
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-20">
-      {/* Animated background */}
-      <div className="absolute inset-0 bg-gradient-hero">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `url(${heroImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="absolute inset-0 bg-background/40" />
+    <section id="home" className="relative flex items-center justify-center overflow-hidden pt-28 pb-20 sm:pt-36">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(115deg,#181019,#090e18_50%,#0d2135)]"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#a5c4e30d_1px,transparent_1px),linear-gradient(to_bottom,#a5c4e30d_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black_85%)]" />
       </div>
 
       {/* Content */}
@@ -91,30 +74,9 @@ const Hero = () => {
             </Button>
           </motion.div>
 
-          {/* Shortcuts to the contact form with the project type already chosen */}
-          <motion.div
-            className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <span className="text-sm text-muted-foreground">¿Qué necesitas?</span>
-            {intents.map(({ intent, icon: Icon }) => (
-              <ContactCTA
-                key={intent}
-                intent={intent}
-                source="hero"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
-              >
-                <Icon className="w-4 h-4 text-primary" />
-                {CONTACT_INTENTS[intent].label}
-              </ContactCTA>
-            ))}
-          </motion.div>
-
           {/* Trust strip */}
           <motion.div
-            className="pt-10 space-y-6"
+            className="pt-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
@@ -127,17 +89,6 @@ const Hero = () => {
                 </li>
               ))}
             </ul>
-
-            <div>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
-                Apps en las que he trabajado
-              </p>
-              <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-lg font-semibold text-foreground/60">
-                {apps.map((app) => (
-                  <li key={app}>{app}</li>
-                ))}
-              </ul>
-            </div>
           </motion.div>
         </div>
       </div>
@@ -152,8 +103,8 @@ const Hero = () => {
         <motion.button
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          onClick={() => scrollTo("services")}
-          aria-label="Ver servicios"
+          onClick={() => scrollTo("projects")}
+          aria-label="Explorar proyectos"
         >
           <ArrowDown className="w-6 h-6 text-primary" />
         </motion.button>

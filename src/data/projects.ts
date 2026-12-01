@@ -38,6 +38,25 @@ export interface Project {
 const SAO_CONTRIBUTION =
   "Desarrollo de la app y diseño de los paneles de gestión, incluidas algunas de sus pantallas, en un equipo de 6 personas.";
 
+export const gasocanProject: Project = {
+  title: "GasoCan: Gasolineras de Canarias",
+  services: ["desarrollo-apps-moviles"],
+  icon: gasolinerasIcon,
+  role: "Proyecto Propio",
+  kind: "propio",
+  description: "Compara el precio del combustible en todas las gasolineras de Canarias, calcula cuánto te cuesta llenar el depósito y te avisa cuando baja el precio en tus favoritas. También muestra puntos de recarga para eléctricos con su ocupación en tiempo real.",
+  tags: ["Flutter", "Dart", "Supabase", "Firebase", "iOS", "Android"],
+  link: "https://jadrdev.github.io/gasolineras_can/",
+  iosLink: "https://apps.apple.com/es/app/id6832509598",
+  androidLink: "https://play.google.com/store/apps/details?id=com.jadrdev.gasolinera",
+  github: "https://github.com/jadrdev/gasolineras_can",
+  demo: {
+    video: "/videos/gasocan-demo.mp4",
+    poster: "/videos/gasocan-demo.jpg",
+    caption: "Dos gasolineras de La Laguna con Gasolina 95: precio, distancia y lo que cuesta llenar 40 L.",
+  },
+};
+
 export const projects: Project[] = [
   {
     title: "Jable Card - ACEA Lanzarote",
@@ -152,24 +171,7 @@ export const projects: Project[] = [
     tags: ["WordPress", "Elementor", "Blog"],
     link: "https://gesfinc.com/",
   },
-  {
-    title: "GasoCan: Gasolineras de Canarias",
-    services: ["desarrollo-apps-moviles"],
-    icon: gasolinerasIcon,
-    role: "Proyecto Propio",
-    kind: "propio",
-    description: "Compara el precio del combustible en todas las gasolineras de Canarias, calcula cuánto te cuesta llenar el depósito y te avisa cuando baja el precio en tus favoritas. También muestra puntos de recarga para eléctricos con su ocupación en tiempo real.",
-    tags: ["Flutter", "Dart", "Supabase", "Firebase", "iOS", "Android"],
-    link: "https://jadrdev.github.io/gasolineras_can/",
-    iosLink: "https://apps.apple.com/es/app/id6832509598",
-    androidLink: "https://play.google.com/store/apps/details?id=com.jadrdev.gasolinera",
-    github: "https://github.com/jadrdev/gasolineras_can",
-    demo: {
-      video: "/videos/gasocan-demo.mp4",
-      poster: "/videos/gasocan-demo.jpg",
-      caption: "Dos gasolineras de La Laguna con Gasolina 95: precio, distancia y lo que cuesta llenar 40 L.",
-    },
-  },
+  gasocanProject,
   {
     title: "Pauta",
     services: ["desarrollo-apps-moviles"],

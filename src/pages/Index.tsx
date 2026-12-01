@@ -15,7 +15,8 @@ import { SEO, SITE_URL } from "@/components/SEO";
 const sameAs = [
   "https://www.instagram.com/jadrdev.app/",
   "https://www.tiktok.com/@jadrdev",
-  "https://www.youtube.com/@jadrdevcm",
+  "https://www.youtube.com/@jadrdev",
+  "https://www.twitch.tv/jadrdev",
   "https://x.com/jadrdev",
   "https://github.com/jadrdev",
   "https://www.linkedin.com/in/jadrdev/",
@@ -71,8 +72,8 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <Services />
         <Projects />
+        <Services />
         <Testimonials />
         <Process />
         <About />

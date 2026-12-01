@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
-import { projects } from "@/data/projects";
+import { gasocanProject, projects } from "@/data/projects";
 
 const groups = [
   {
@@ -11,13 +11,13 @@ const groups = [
   {
     kind: "propio",
     title: "Proyectos propios",
-    description: "Apps que he diseñado y desarrollado por mi cuenta, de principio a fin.",
+    description: "Otras apps que he diseñado y desarrollado por mi cuenta, de principio a fin.",
   },
 ] as const;
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-20 sm:py-32">
+    <section id="projects" className="pt-12 sm:pt-16 pb-20 sm:pb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -34,6 +34,10 @@ const Projects = () => {
           </p>
         </motion.div>
 
+        <div className="max-w-4xl mx-auto mb-16">
+          <ProjectCard project={gasocanProject} index={0} featured />
+        </div>
+
         <div className="space-y-16">
           {groups.map((group) => (
             <div key={group.kind}>
@@ -43,7 +47,7 @@ const Projects = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {projects
-                  .filter((project) => project.kind === group.kind)
+                  .filter((project) => project.kind === group.kind && project !== gasocanProject)
                   .map((project, index) => (
                     <ProjectCard key={project.title} project={project} index={index % 3} />
                   ))}

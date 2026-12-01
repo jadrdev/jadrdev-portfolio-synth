@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Code2, Smartphone, Sparkles } from "lucide-react";
+import { Code2, Smartphone, Sparkles, Twitch, Youtube } from "lucide-react";
 
 const techs = [
   { name: "Angular", color: "text-tech-red" },
@@ -72,6 +72,19 @@ const About = () => {
             diseño, rendimiento y una arquitectura limpia. Mi objetivo es entregar 
             experiencias que se sientan intuitivas, rápidas y profesionales.
           </p>
+          <p className="mt-6 text-muted-foreground">
+            También comparto lo que aprendo construyendo apps.
+          </p>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            <a href="https://www.youtube.com/@jadrdev" className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 font-medium hover:border-primary hover:text-primary">
+              <Youtube className="h-4 w-4" aria-hidden="true" />
+              YouTube
+            </a>
+            <a href="https://www.twitch.tv/jadrdev" className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 font-medium hover:border-primary hover:text-primary">
+              <Twitch className="h-4 w-4" aria-hidden="true" />
+              Twitch
+            </a>
+          </div>
         </motion.div>
 
         {/* Features */}

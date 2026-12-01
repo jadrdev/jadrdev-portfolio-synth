@@ -119,7 +119,7 @@ const Contact = () => {
   const socialLinks = [
     { icon: Instagram, href: "https://www.instagram.com/jadrdev.app/", label: "Instagram" },
     { icon: Tiktok, href: "https://www.tiktok.com/@jadrdev", label: "TikTok" },
-    { icon: Youtube, href: "https://www.youtube.com/@jadrdevcm", label: "YouTube" },
+    { icon: Youtube, href: "https://www.youtube.com/@jadrdev", label: "YouTube" },
     { icon: XLogo, href: "https://x.com/jadrdev", label: "X" },
     { icon: Github, href: "https://github.com/jadrdev", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/jadrdev/", label: "LinkedIn" },

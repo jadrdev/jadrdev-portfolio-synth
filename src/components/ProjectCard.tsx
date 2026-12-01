@@ -34,9 +34,10 @@ const AppleIcon = ({ className }: { className?: string }) => (
 interface ProjectCardProps {
   project: Project;
   index: number;
+  featured?: boolean;
 }
 
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
+const ProjectCard = ({ project, index, featured = false }: ProjectCardProps) => {
   const links = [
     { href: project.link, title: "Ver web", icon: ExternalLink },
     { href: project.iosLink, title: "App Store", icon: AppleIcon },
@@ -50,7 +51,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true }}
-      className="bg-card border border-border rounded-xl p-6 hover-lift group"
+      className={`bg-card border border-border rounded-xl p-6 group ${featured ? "grid items-center gap-8 sm:grid-cols-[1fr_auto] sm:p-8" : "hover-lift"}`}
     >
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
@@ -144,6 +145,16 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           </Dialog>
         )}
       </div>
+      {featured && project.demo?.poster && (
+        <img
+          src={project.demo.poster}
+          alt="GasoCan comparando dos gasolineras en La Laguna"
+          width={440}
+          height={960}
+          loading="lazy"
+          className="mx-auto h-64 w-auto rounded-xl ring-1 ring-border"
+        />
+      )}
     </motion.div>
   );
 };
