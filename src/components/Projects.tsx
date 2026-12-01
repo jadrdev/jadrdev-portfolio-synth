@@ -4,14 +4,14 @@ import { gasocanProject, projects } from "@/data/projects";
 
 const groups = [
   {
+    kind: "propio",
+    title: "Proyectos propios",
+    description: "Apps que he diseñado y desarrollado por mi cuenta, de principio a fin.",
+  },
+  {
     kind: "cliente",
     title: "Para clientes y en equipo",
     description: "Proyectos reales en producción. En los que hice en equipo indico cuál fue mi aportación.",
-  },
-  {
-    kind: "propio",
-    title: "Proyectos propios",
-    description: "Otras apps que he diseñado y desarrollado por mi cuenta, de principio a fin.",
   },
 ] as const;
 
@@ -34,10 +34,6 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto mb-16">
-          <ProjectCard project={gasocanProject} index={0} featured />
-        </div>
-
         <div className="space-y-16">
           {groups.map((group) => (
             <div key={group.kind}>
@@ -45,11 +41,16 @@ const Projects = () => {
                 <h3 className="text-2xl sm:text-3xl font-bold mb-2">{group.title}</h3>
                 <p className="text-muted-foreground">{group.description}</p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className={`grid grid-cols-1 gap-8 lg:grid-cols-3 ${group.kind === "cliente" ? "md:grid-cols-2" : ""}`}>
                 {projects
-                  .filter((project) => project.kind === group.kind && project !== gasocanProject)
+                  .filter((project) => project.kind === group.kind)
                   .map((project, index) => (
-                    <ProjectCard key={project.title} project={project} index={index % 3} />
+                    <ProjectCard
+                      key={project.title}
+                      project={project}
+                      index={index % 3}
+                      featured={project === gasocanProject}
+                    />
                   ))}
               </div>
             </div>

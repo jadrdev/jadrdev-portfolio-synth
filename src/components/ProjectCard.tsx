@@ -51,7 +51,7 @@ const ProjectCard = ({ project, index, featured = false }: ProjectCardProps) => 
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true }}
-      className={`bg-card border border-border rounded-xl p-6 group ${featured ? "grid items-center gap-8 sm:grid-cols-[1fr_auto] sm:p-8" : "hover-lift"}`}
+      className={`bg-card border border-border rounded-xl p-6 group ${featured ? "grid items-center gap-8 sm:grid-cols-[1fr_auto] sm:p-8 lg:col-span-2" : "hover-lift"}`}
     >
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
