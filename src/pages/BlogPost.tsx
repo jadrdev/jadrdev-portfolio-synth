@@ -67,15 +67,24 @@ const BlogPost = () => {
         );
     }
 
+    const isGasocanArticle = post.slug === "te-compensa-desviarte-para-repostar-un-ejemplo-real-en-la-laguna";
+
     // Ghost supplies this demo as HTML. Keep the poster and native controls,
     // and let the browser request the video when the visitor plays it.
-    const postHtml = post.html.replace(
+    const htmlWithDeferredVideo = post.html.replace(
         /<video\b[^>]*\bsrc=["'](?:https:\/\/www\.jadrdev\.com)?\/videos\/gasocan-demo\.mp4["'][^>]*>/gi,
         (tag) => tag
             .replace(/\s+autoplay(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?(?=\s|>)/gi, "")
             .replace(/\s+preload(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?(?=\s|>)/gi, "")
             .replace(/^<video/i, '<video preload="none"'),
     );
+
+    // Ghost repeats the page title in the article and nests the actual sections below it.
+    const postHtml = isGasocanArticle
+        ? htmlWithDeferredVideo
+            .replace(/^\s*(?:<hr\s*\/?>\s*)?<h2 id="%C2%BFte-compensa-desviarte-para-repostar-un-ejemplo-real-en-la-laguna">[^<]*<\/h2>/i, "")
+            .replace(/<(\/?)h3(?=[\s>])/g, "<$1h2")
+        : htmlWithDeferredVideo;
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
@@ -105,7 +114,7 @@ const BlogPost = () => {
                 <article className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
                     {/* Header */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={isGasocanArticle ? false : { opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
                         className="mb-8"
@@ -133,7 +142,7 @@ const BlogPost = () => {
                             </span>
                         </div>
 
-                        <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+                        <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-balance tracking-tight">
                             {post.title}
                         </h1>
 
@@ -141,6 +150,7 @@ const BlogPost = () => {
                             <div className="rounded-xl overflow-hidden mb-10 shadow-lg">
                                 <img
                                     src={post.feature_image}
+                                    {...(isGasocanArticle ? { fetchpriority: "high" } : {})}
                                     alt={post.title}
                                     className="w-full h-auto object-cover max-h-[500px]"
                                 />
@@ -150,10 +160,12 @@ const BlogPost = () => {
 
                     {/* Content */}
                     <motion.div
-                        initial={{ opacity: 0 }}
+                        initial={isGasocanArticle ? false : { opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
-                        className="prose prose-lg dark:prose-invert max-w-none 
+                        className={`prose prose-lg prose-invert mx-auto
+              ${isGasocanArticle ? "gasocan-article max-w-[68ch]" : "max-w-none"}
+              prose-li:text-muted-foreground prose-figcaption:text-muted-foreground
               prose-headings:font-bold prose-headings:text-foreground
               prose-p:text-muted-foreground prose-p:leading-relaxed
               prose-a:text-primary prose-a:no-underline hover:prose-a:underline
@@ -162,7 +174,7 @@ const BlogPost = () => {
               prose-pre:bg-muted/50 prose-pre:border prose-pre:border-border
               prose-img:rounded-lg prose-img:shadow-md
               prose-blockquote:border-l-primary prose-blockquote:bg-muted/30 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r
-              "
+              `}
                         dangerouslySetInnerHTML={{ __html: postHtml }}
                     />
                 </article>
