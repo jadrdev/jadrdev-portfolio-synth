@@ -59,6 +59,16 @@ export const gasocanProject: Project = {
 
 export const projects: Project[] = [
   {
+    title: "Tenerife Bike Tours",
+    services: ["desarrollo-web-paneles"],
+    icon: tenerifeBikeToursIcon,
+    role: "Rediseño y desarrollo web",
+    kind: "cliente",
+    description: "Rediseño de la web de una empresa de cicloturismo en Tenerife con un tema hijo de Astra a medida: bilingüe, nuevo flujo de reservas en cuatro pasos, SEO técnico y seguridad.",
+    tags: ["WordPress", "Astra", "PHP"],
+    link: "https://tenerifebiketours.com/es/",
+  },
+  {
     title: "Jable Card - ACEA Lanzarote",
     services: ["desarrollo-apps-moviles", "apps-fidelizacion-comercios"],
     icon: jableIcon,
@@ -140,16 +150,6 @@ export const projects: Project[] = [
     link: "https://tejineando.com/",
     iosLink: "https://apps.apple.com/es/app/tejineando/id6748699961?platform=iphone",
     androidLink: "https://play.google.com/store/apps/details?id=com.v1.tejineando.app&hl=es"
-  },
-  {
-    title: "Tenerife Bike Tours",
-    services: ["desarrollo-web-paneles"],
-    icon: tenerifeBikeToursIcon,
-    role: "Rediseño y desarrollo web",
-    kind: "cliente",
-    description: "Rediseño de la web de una empresa de cicloturismo en Tenerife con un tema hijo de Astra a medida: bilingüe, nuevo flujo de reservas en cuatro pasos, SEO técnico y seguridad.",
-    tags: ["WordPress", "PHP", "Astra", "Diseño responsive", "SEO"],
-    link: "https://tenerifebiketours.com/",
   },
   {
     title: "Fabrik Barber",
