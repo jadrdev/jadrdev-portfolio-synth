@@ -145,10 +145,10 @@ export const projects: Project[] = [
     title: "Tenerife Bike Tours",
     services: ["desarrollo-web-paneles"],
     icon: tenerifeBikeToursIcon,
-    role: "Desarrollo web",
+    role: "Rediseño y desarrollo web",
     kind: "cliente",
-    description: "Web en WordPress de una empresa de cicloturismo en Tenerife: optimización de imágenes, SEO técnico, seguridad, protección antispam del formulario de reservas y páginas legales.",
-    tags: ["WordPress", "PHP", "SEO", "Rendimiento"],
+    description: "Rediseño de la web en WordPress de una empresa de cicloturismo en Tenerife, con un tema hijo de Astra desarrollado para ellos: web bilingüe inglés/español, catálogo de tours y un nuevo flujo de reservas en cuatro pasos (tour y semana, datos personales, viaje y nivel ciclista), con botón de reserva siempre visible y contacto por WhatsApp. Además, optimización de imágenes, SEO técnico, seguridad, protección antispam del formulario de reservas y páginas legales.",
+    tags: ["WordPress", "PHP", "Astra", "Diseño responsive", "SEO"],
     link: "https://tenerifebiketours.com/",
   },
   {
