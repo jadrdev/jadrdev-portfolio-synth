@@ -11,7 +11,7 @@ const groups = [
   {
     kind: "cliente",
     title: "Para clientes y en equipo",
-    description: "Proyectos reales en producción. En los que hice en equipo indico cuál fue mi aportación.",
+    description: "Proyectos reales. En los que hice en equipo indico cuál fue mi aportación.",
   },
 ] as const;
 
