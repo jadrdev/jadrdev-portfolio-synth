@@ -157,7 +157,7 @@ export const projects: Project[] = [
     icon: fabrikBarberIcon,
     role: "Desarrollo web",
     kind: "cliente",
-    description: "Web corporativa de una barbería y peluquería en Tenerife, con sus servicios y datos de contacto. Proyecto realizado en su momento; el negocio ya cerró.",
+    description: "Web corporativa para una barbería y peluquería en Tenerife, con sus servicios y datos de contacto.",
     tags: ["WordPress", "WPBakery", "Diseño responsive"],
   },
   {
