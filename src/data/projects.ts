@@ -7,8 +7,6 @@ import tejineandoIcon from "@/assets/projects/tejineando.webp";
 import gasolinerasIcon from "@/assets/projects/gasolineras-canarias.webp";
 import pautaIcon from "@/assets/projects/pauta.webp";
 import tenerifeBikeToursIcon from "@/assets/projects/tenerife-bike-tours.webp";
-import fabrikBarberIcon from "@/assets/projects/fabrik-barber.webp";
-import gesfincIcon from "@/assets/projects/gesfinc.webp";
 
 export interface Project {
   title: string;
@@ -150,25 +148,6 @@ export const projects: Project[] = [
     link: "https://tejineando.com/",
     iosLink: "https://apps.apple.com/es/app/tejineando/id6748699961?platform=iphone",
     androidLink: "https://play.google.com/store/apps/details?id=com.v1.tejineando.app&hl=es"
-  },
-  {
-    title: "Fabrik Barber",
-    services: ["desarrollo-web-paneles"],
-    icon: fabrikBarberIcon,
-    role: "Desarrollo web",
-    kind: "cliente",
-    description: "Web corporativa para una barbería y peluquería en Tenerife, con sus servicios y datos de contacto.",
-    tags: ["WordPress", "WPBakery", "Diseño responsive"],
-  },
-  {
-    title: "Gesfinc Canarias",
-    services: ["desarrollo-web-paneles"],
-    icon: gesfincIcon,
-    role: "Desarrollo web",
-    kind: "cliente",
-    description: "Web corporativa de una empresa de administración de fincas en Canarias, con presentación de servicios, blog y acceso a su app para propietarios.",
-    tags: ["WordPress", "Elementor", "Blog"],
-    link: "https://gesfinc.com/",
   },
   gasocanProject,
   {
