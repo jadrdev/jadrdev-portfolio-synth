@@ -81,10 +81,12 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <ul className="flex flex-col md:flex-row justify-center gap-3 md:gap-8 text-sm sm:text-base text-foreground/90">
+            {/* Stacked, the list is one centered block with the icons in a single column */}
+            <ul className="flex flex-col items-start w-fit mx-auto md:w-auto md:flex-row md:justify-center gap-3 md:gap-8 text-sm sm:text-base text-foreground/90">
               {highlights.map((item) => (
-                <li key={item.text} className="flex items-center justify-center gap-2">
-                  <item.icon className="w-5 h-5 text-primary shrink-0" />
+                <li key={item.text} className="flex items-start justify-center gap-2 text-left">
+                  {/* Centered on the first line of text, so it stays put when the text wraps */}
+                  <item.icon className="w-5 h-5 text-primary shrink-0 sm:mt-0.5" />
                   {item.text}
                 </li>
               ))}
