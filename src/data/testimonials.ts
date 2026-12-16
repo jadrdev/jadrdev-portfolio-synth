@@ -9,10 +9,4 @@ export interface Testimonial {
 }
 
 // Only real, client-approved quotes go here. The section stays hidden while it is empty.
-export const testimonials: Testimonial[] = [
-  {
-    quote: "Nos desarrolló la web y también una app. Rápido, resolutivo y siempre pendiente de los detalles.",
-    company: "Gesfinc Canarias",
-    project: "Web y app",
-  },
-];
+export const testimonials: Testimonial[] = [];
