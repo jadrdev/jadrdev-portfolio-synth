@@ -20,7 +20,11 @@ const Testimonials = () => {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div
+          className={`grid grid-cols-1 gap-8 mx-auto ${
+            testimonials.length > 1 ? "md:grid-cols-2 max-w-5xl" : "max-w-2xl"
+          }`}
+        >
           {testimonials.map((testimonial, index) => (
             <motion.figure
               key={testimonial.company}
